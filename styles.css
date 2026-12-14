@@ -134,9 +134,12 @@ textarea { resize: vertical; }
 
 @media (max-width: 760px) {
   .shell { width: calc(100% - 2rem); }
-  .header-inner { min-height: 4.2rem; }
-  .header-quote { display: none; }
-  .hero { width: calc(100% - 1.1rem); min-height: clamp(36rem, 80vw, 45rem); }
+  .header-inner { min-height: 4.2rem; gap: .65rem; }
+  .header-inner > .brand { min-width: 0; white-space: normal; }
+  .header-inner .brand-mark { flex: none; }
+  .header-actions { flex: none; gap: .55rem; }
+  .hero { width: calc(100% - 2rem); min-height: clamp(36rem, 80vw, 45rem); }
+  .hero-copy { width: 100%; min-width: 0; }
   .hero-photo { object-position: 65% center; }
   .hero::after { background: linear-gradient(0deg, #102921fa 0%, #102921de 24%, #1029216b 57%, #10292108 84%); }
   .hero h1 { font-size: clamp(3.3rem, 11vw, 5.5rem); }
