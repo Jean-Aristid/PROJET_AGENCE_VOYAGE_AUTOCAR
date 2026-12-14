@@ -153,3 +153,45 @@ textarea { resize: vertical; }
   .group-types { grid-template-columns: 1fr; }
   .hero-actions { align-items: start; flex-direction: column; }
 }
+
+.header-booking {
+  border-radius: 999px;
+  padding: .5rem .9rem;
+  background: var(--lime);
+  text-decoration: none;
+}
+.header-booking:hover { background: #c8df91; }
+.departure-info { width: 100%; margin: .9rem 0 1rem; }
+.departure-info div { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; padding-block: .3rem; border-top: 1px solid var(--line); }
+.departure-info dt { color: var(--muted); }
+.departure-info dd { margin: 0; text-align: right; }
+.booking-section { scroll-margin-top: 6rem; }
+.booking-box { min-width: 0; }
+.booking-box .recap { margin-top: 0; padding: 1.25rem; }
+.booking-box .recap p { margin: .75rem 0; overflow-wrap: anywhere; }
+.booking-box .recap .button { border-radius: 999px; padding: .6rem 1rem; }
+.booking-box .recap .button-dark { background: var(--forest); color: var(--white); }
+.booking-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+#booking-status { margin: .75rem 0 0; }
+#booking-status:empty { display: none; }
+.fields select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: .35rem;
+  padding: .65rem .7rem;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #a7b8ad;
+  border-radius: .6rem;
+  font: inherit;
+}
+@media (max-width: 760px) {
+  .header-booking { display: inline-block; }
+  .booking-box { grid-row: 1; }
+}
+@media (max-width: 380px) {
+  .header-inner, .header-actions { gap: .45rem; }
+  .header-booking, .menu > summary { padding-inline: .6rem; }
+  .brand { gap: .4rem; }
+}

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Consultez les départs de démonstration et essayez la réservation sur Horizon Autocar.">
+  <meta name="theme-color" content="#122b23">
+  <title>Réserver un voyage — Horizon Autocar</title>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script src="app.js?v=2" defer></script>
+  <script src="reservation.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html" aria-label="Horizon Autocar, accueil">
+        <span class="brand-mark" aria-hidden="true">H</span><span>Horizon <strong>Autocar</strong></span>
+      </a>
+      <div class="header-actions">
+        <a class="header-quote header-booking" href="reservation.html" aria-current="page">Réserver</a>
+        <details class="menu" id="site-menu">
+          <summary aria-controls="site-navigation"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>Menu</span></summary>
+          <nav class="menu-panel" id="site-navigation" aria-label="Navigation principale">
+            <ul><li><a href="index.html"><span>Accueil</span><small>La page d’accueil</small></a></li>
+<li><a href="destinations.html"><span>Destinations</span><small>Les circuits en France et en Europe</small></a></li>
+<li><a href="reservation.html" aria-current="page"><span>Réserver</span><small>Départs et réservation de démonstration</small></a></li>
+<li><a href="groupes.html"><span>Voyages de groupe</span><small>Les trajets sur mesure</small></a></li>
+<li><a href="devis.html"><span>Préparer un devis</span><small>Le récapitulatif de votre trajet</small></a></li></ul>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+  <main id="contenu">
+    <section class="shell page-lead" aria-labelledby="titre">
+      <a class="crumb" href="index.html">Accueil</a>
+      <p class="eyebrow">Réservation de démonstration</p>
+      <h1 id="titre">Réserver un voyage</h1>
+      <p>Découvrez les départs et essayez la réservation sur cette page. Les dates, tarifs et disponibilités sont des exemples, et le paiement est simulé.</p>
+    </section>
+    <section class="shell section page-section" aria-labelledby="departs">
+      <div class="section-heading"><h2 id="departs">Départs depuis Paris</h2></div>
+      <div class="trips">
+        <article class="trip">
+          <div class="trip-image"><img src="assets/colmar.webp" alt="" width="540" height="440"><span class="duration">2 jours</span></div>
+          <div class="trip-body">
+            <h3>Colmar et les villages alsaciens</h3>
+            <dl class="departure-info">
+              <div><dt>Départ</dt><dd><time datetime="2027-04-17">17 avril 2027</time> · 07 h 30</dd></div>
+              <div><dt>Ville</dt><dd>Paris</dd></div>
+              <div><dt>Tarif</dt><dd><strong>89 €</strong> par personne</dd></div>
+              <div><dt>Places test</dt><dd><span id="stock-colmar">12</span></dd></div>
+            </dl>
+            <a class="text-link" href="?circuit=colmar#simulation">Choisir ce départ<span class="sr-only"> · Colmar et les villages alsaciens</span></a>
+          </div>
+        </article>
+        <article class="trip">
+          <div class="trip-image"><img src="assets/annecy.webp" alt="" width="540" height="440"><span class="duration">3 jours</span></div>
+          <div class="trip-body">
+            <h3>Annecy entre lac et montagnes</h3>
+            <dl class="departure-info">
+              <div><dt>Départ</dt><dd><time datetime="2027-05-14">14 mai 2027</time> · 07 h 00</dd></div>
+              <div><dt>Ville</dt><dd>Paris</dd></div>
+              <div><dt>Tarif</dt><dd><strong>129 €</strong> par personne</dd></div>
+              <div><dt>Places test</dt><dd><span id="stock-annecy">16</span></dd></div>
+            </dl>
+            <a class="text-link" href="?circuit=annecy#simulation">Choisir ce départ<span class="sr-only"> · Annecy entre lac et montagnes</span></a>
+          </div>
+        </article>
+        <article class="trip">
+          <div class="trip-image"><img src="assets/bruxelles.webp" alt="" width="540" height="440"><span class="duration">2 jours</span></div>
+          <div class="trip-body">
+            <h3>Un week-end à Bruxelles</h3>
+            <dl class="departure-info">
+              <div><dt>Départ</dt><dd><time datetime="2027-06-05">5 juin 2027</time> · 08 h 00</dd></div>
+              <div><dt>Ville</dt><dd>Paris</dd></div>
+              <div><dt>Tarif</dt><dd><strong>99 €</strong> par personne</dd></div>
+              <div><dt>Places test</dt><dd><span id="stock-bruxelles">10</span></dd></div>
+            </dl>
+            <a class="text-link" href="?circuit=bruxelles#simulation">Choisir ce départ<span class="sr-only"> · Un week-end à Bruxelles</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="shell quote booking-section" id="simulation" aria-labelledby="simulation-title">
+      <div class="quote-note">
+        <h2 id="simulation-title">Essayer la réservation</h2>
+        <p>Les places de test se mettent à jour sur cette page. Pour tester le stock partagé entre plusieurs sessions, connectez-vous au prototype privé.</p>
+        <a class="text-link" href="https://horizon-autocar-reservation-test.donogbo.chatgpt.site/">Ouvrir le prototype privé</a>
+      </div>
+      <div class="booking-box">
+        <noscript>Activez JavaScript pour essayer la réservation.</noscript>
+        <form id="booking-form" hidden>
+          <div class="fields">
+            <label>Départ
+              <select name="circuit" required>
+              <option value="colmar" data-price="8900">Colmar et les villages alsaciens</option>
+              <option value="annecy" data-price="12900">Annecy entre lac et montagnes</option>
+              <option value="bruxelles" data-price="9900">Un week-end à Bruxelles</option>
+              </select>
+            </label>
+            <label>Nombre de voyageurs
+              <input name="voyageurs" type="number" min="1" max="8" value="1" required>
+            </label>
+          </div>
+          <button type="submit" class="button button-dark">Voir le récapitulatif</button>
+        </form>
+        <section class="recap" id="booking-recap" aria-labelledby="recap-title" hidden>
+          <h3 id="recap-title">Récapitulatif</h3>
+          <p id="booking-summary"></p>
+          <div class="booking-actions">
+            <button type="button" id="booking-pay" class="button button-dark">Simuler le paiement</button>
+            <button type="button" id="booking-back" class="button">Modifier la sélection</button>
+          </div>
+        </section>
+        <section class="recap" id="booking-confirmed" aria-labelledby="booking-confirmed-title" hidden>
+          <h3 id="booking-confirmed-title">Réservation test confirmée</h3>
+          <p id="booking-reference"></p>
+          <p>Ce test n’entraîne aucun débit.</p>
+          <button type="button" id="booking-restart" class="button">Nouvel essai</button>
+        </section>
+        <p id="booking-status" role="status"></p>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">H</span><span>Horizon <strong>Autocar</strong></span></a>
+      <nav aria-label="Navigation de pied de page"><a href="index.html">Accueil</a>
+<a href="destinations.html">Destinations</a>
+<a href="reservation.html">Réserver</a>
+<a href="groupes.html">Voyages de groupe</a>
+<a href="devis.html">Préparer un devis</a></nav>
+      <p>Site de démonstration · Circuits proposés à titre d’exemple</p>
+    </div>
+  </footer>
+</body>
+</html>
