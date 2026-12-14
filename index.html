@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Découvrez les escapades et voyages en autocar d’Horizon Autocar, ainsi que les trajets sur mesure pour les groupes.">
+  <meta name="theme-color" content="#102e2a">
+  <title>Horizon Autocar — Voyages en autocar</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="header">
+    <div class="shell header-inner">
+      <a class="brand" href="#accueil" aria-label="Horizon Autocar, accueil"><span class="brand-mark" aria-hidden="true">H</span><span>Horizon <strong>Autocar</strong></span></a>
+      <nav aria-label="Navigation principale">
+        <a href="#destinations">Destinations</a>
+        <a href="#groupes">Voyages de groupe</a>
+        <a class="nav-cta" href="#devis">Préparer un devis</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="hero" id="accueil" aria-labelledby="titre">
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Voyages en autocar</p>
+          <h1 id="titre">L’évasion<br>prend <em>la route.</em></h1>
+          <p class="intro">Des escapades en France et en Europe, des week-ends à partager et des trajets sur mesure pour vos groupes.</p>
+          <a class="button button-gold" href="#destinations">Explorer les destinations</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell destinations" id="destinations" aria-labelledby="voyages">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">France &amp; Europe</p>
+          <h2 id="voyages">Votre prochaine escapade</h2>
+        </div>
+        <p class="subtle">Exemples de circuits</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrer par destination">
+        <button type="button" data-filter="all" aria-pressed="true">Tous les voyages</button>
+        <button type="button" data-filter="france" aria-pressed="false">France</button>
+        <button type="button" data-filter="europe" aria-pressed="false">Europe hors France</button>
+      </div>
+      <div class="trips">
+        <article class="trip" data-region="france">
+          <img src="assets/colmar.webp" alt="Maisons à colombages au bord d’un canal à Colmar" loading="lazy" width="460" height="365">
+          <div class="trip-body"><p class="trip-meta">Alsace · 2 jours</p><h3>Colmar et les villages alsaciens</h3><p>Flânez entre les canaux de la Petite Venise et les ruelles de villages viticoles.</p><a href="#devis" data-trip="Colmar et les villages alsaciens">Préparer ce voyage <span class="sr-only">à Colmar</span></a></div>
+        </article>
+        <article class="trip" data-region="france">
+          <img src="assets/annecy.webp" alt="Lac d’Annecy au pied des montagnes" loading="lazy" width="460" height="365">
+          <div class="trip-body"><p class="trip-meta">Haute-Savoie · 3 jours</p><h3>Annecy entre lac et montagnes</h3><p>Profitez des rives du lac, des quais de la vieille ville et des paysages alpins.</p><a href="#devis" data-trip="Annecy entre lac et montagnes">Préparer ce voyage <span class="sr-only">à Annecy</span></a></div>
+        </article>
+        <article class="trip" data-region="europe">
+          <img src="assets/bruxelles.webp" alt="Façades historiques sur la Grand-Place de Bruxelles" loading="lazy" width="460" height="365">
+          <div class="trip-body"><p class="trip-meta">Belgique · 2 jours</p><h3>Un week-end à Bruxelles</h3><p>Découvrez la Grand-Place, les ruelles du centre et les spécialités bruxelloises.</p><a href="#devis" data-trip="Un week-end à Bruxelles">Préparer ce voyage <span class="sr-only">à Bruxelles</span></a></div>
+        </article>
+      </div>
+      <p id="filter-status" class="sr-only" role="status"></p>
+    </section>
+
+    <section class="group" id="groupes" aria-labelledby="groupe">
+      <div class="shell group-inner">
+        <div><p class="eyebrow">Autocar privé</p><h2 id="groupe">Votre groupe, votre itinéraire.</h2></div>
+        <div><p>Association, entreprise, établissement scolaire ou famille, préparez un trajet adapté à vos étapes et à votre nombre de voyageurs.</p><a class="button button-gold" href="#devis" data-trip="Trajet sur mesure">Préparer mon trajet</a></div>
+      </div>
+    </section>
+
+    <section class="shell quote" id="devis" aria-labelledby="devis-titre">
+      <div><p class="eyebrow">Votre projet de voyage</p><h2 id="devis-titre">Préparer un devis</h2><p>Indiquez votre itinéraire et votre date pour générer un récapitulatif à télécharger. Cette maquette ne transmet aucune demande.</p></div>
+      <form id="quote-form">
+        <div class="fields">
+          <label>Ville de départ<input name="departure" required maxlength="100" placeholder="Paris" autocomplete="off"></label>
+          <label>Destination ou itinéraire<input name="destination" required maxlength="160" placeholder="Annecy" autocomplete="off"></label>
+          <label>Date souhaitée<input name="date" type="date" required></label>
+          <label>Nombre de voyageurs<input name="passengers" type="number" min="1" max="9999" required placeholder="30" inputmode="numeric"></label>
+          <label class="full">Précisions <span class="subtle">(facultatif)</span><textarea name="notes" rows="3" maxlength="1200" placeholder="Étapes, trajet retour, besoins particuliers…"></textarea></label>
+        </div>
+        <button class="button button-dark" type="submit">Générer le récapitulatif</button>
+        <section class="recap" id="recap" hidden aria-labelledby="recap-title">
+          <h3 id="recap-title">Récapitulatif du trajet</h3>
+          <pre id="recap-text"></pre>
+          <button type="button" id="download">Télécharger le récapitulatif</button>
+        </section>
+        <p id="quote-status" class="sr-only" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="shell footer-inner"><a class="brand" href="#accueil"><span class="brand-mark" aria-hidden="true">H</span><span>Horizon <strong>Autocar</strong></span></a><p>Site de démonstration · Nom et circuits provisoires</p></div></footer>
+</body>
+</html>
