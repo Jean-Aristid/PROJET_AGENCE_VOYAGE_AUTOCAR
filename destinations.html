@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explorez des idées de circuits en autocar à Colmar, Annecy et Bruxelles.">
+  <meta name="theme-color" content="#122b23">
+  <title>Destinations — Horizon Autocar</title>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script src="app.js?v=2" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html" aria-label="Horizon Autocar, accueil">
+        <span class="brand-mark" aria-hidden="true">H</span><span>Horizon <strong>Autocar</strong></span>
+      </a>
+      <div class="header-actions">
+        <a class="header-quote" href="devis.html">Préparer un devis</a>
+        <details class="menu" id="site-menu">
+          <summary aria-controls="site-navigation"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>Menu</span></summary>
+          <nav class="menu-panel" id="site-navigation" aria-label="Navigation principale">
+            <ul><li><a href="index.html"><span>Accueil</span><small>La page d’accueil</small></a></li>
+<li><a href="destinations.html" aria-current="page"><span>Destinations</span><small>Les circuits en France et en Europe</small></a></li>
+<li><a href="groupes.html"><span>Voyages de groupe</span><small>Les trajets sur mesure</small></a></li>
+<li><a href="devis.html"><span>Préparer un devis</span><small>Le récapitulatif de votre trajet</small></a></li></ul>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+  <main id="contenu">
+    <section class="shell page-lead" aria-labelledby="titre">
+      <a class="crumb" href="index.html">Accueil</a>
+      <p class="eyebrow">France &amp; Europe</p>
+      <h1 id="titre">Nos destinations</h1>
+      <p>Choisissez une escapade, consultez son programme indicatif et préparez votre projet de voyage.</p>
+    </section>
+    <section class="shell section page-section" aria-label="Circuits en autocar">
+      <div class="filters" role="group" aria-label="Filtrer par destination">
+        <button type="button" data-filter="all" aria-pressed="true">Tous les voyages</button>
+        <button type="button" data-filter="france" aria-pressed="false">France</button>
+        <button type="button" data-filter="europe" aria-pressed="false">Europe hors France</button>
+      </div>
+      <p id="filter-status" class="sr-only" role="status"></p>
+      <div class="trips">
+        <article class="trip" id="colmar" data-region="france">
+          <div class="trip-image">
+            <img src="assets/colmar.webp" alt="Maisons à colombages au bord d’un canal à Colmar" width="540" height="440" loading="lazy">
+            <span class="duration">2 jours</span>
+          </div>
+          <div class="trip-body">
+            <p class="eyebrow">Alsace</p>
+            <h3>Colmar et les villages alsaciens</h3>
+            <p>Les canaux de la Petite Venise et les ruelles des villages viticoles.</p>
+            <details class="itinerary"><summary>Voir le programme indicatif</summary><ol><li>Colmar et son centre historique, de la Petite Venise aux maisons à colombages.</li><li>Une journée dans les villages viticoles, par exemple à Eguisheim et Riquewihr.</li></ol></details>
+            <a class="text-link" href="devis.html?circuit=colmar">Préparer ce voyage<span class="sr-only"> · Colmar et les villages alsaciens</span></a>
+          </div>
+        </article>
+        <article class="trip" id="annecy" data-region="france">
+          <div class="trip-image">
+            <img src="assets/annecy.webp" alt="Lac d’Annecy au pied des montagnes" width="540" height="440" loading="lazy">
+            <span class="duration">3 jours</span>
+          </div>
+          <div class="trip-body">
+            <p class="eyebrow">Haute-Savoie</p>
+            <h3>Annecy entre lac et montagnes</h3>
+            <p>Les canaux de la vieille ville, les quais et les panoramas sur le lac.</p>
+            <details class="itinerary"><summary>Voir le programme indicatif</summary><ol><li>Découverte de la vieille ville et de ses canaux.</li><li>Promenade au bord du lac et découverte des villages riverains.</li><li>Dernière halte autour du lac avant le retour.</li></ol></details>
+            <a class="text-link" href="devis.html?circuit=annecy">Préparer ce voyage<span class="sr-only"> · Annecy entre lac et montagnes</span></a>
+          </div>
+        </article>
+        <article class="trip" id="bruxelles" data-region="europe">
+          <div class="trip-image">
+            <img src="assets/bruxelles.webp" alt="Façades historiques sur la Grand-Place de Bruxelles" width="540" height="440" loading="lazy">
+            <span class="duration">2 jours</span>
+          </div>
+          <div class="trip-body">
+            <p class="eyebrow">Belgique</p>
+            <h3>Un week-end à Bruxelles</h3>
+            <p>La Grand-Place, les galeries du centre et une pause chez un chocolatier.</p>
+            <details class="itinerary"><summary>Voir le programme indicatif</summary><ol><li>Découverte de la Grand-Place et des Galeries Royales Saint-Hubert.</li><li>Temps libre dans le centre pour visiter un musée ou faire une halte gourmande.</li></ol></details>
+            <a class="text-link" href="devis.html?circuit=bruxelles">Préparer ce voyage<span class="sr-only"> · Un week-end à Bruxelles</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">H</span><span>Horizon <strong>Autocar</strong></span></a>
+      <nav aria-label="Navigation de pied de page"><a href="index.html">Accueil</a>
+<a href="destinations.html">Destinations</a>
+<a href="groupes.html">Voyages de groupe</a>
+<a href="devis.html">Préparer un devis</a></nav>
+      <p>Site de démonstration · Circuits proposés à titre d’exemple</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,5 +1,19 @@
 'use strict';
 
+const menu = document.querySelector('#site-menu');
+const menuToggle = menu.querySelector('summary');
+
+document.addEventListener('click', (event) => {
+  if (menu.open && !menu.contains(event.target)) menu.open = false;
+});
+document.addEventListener('keydown', (event) => {
+  if (menu.open && event.key === 'Escape') {
+    event.preventDefault();
+    menu.open = false;
+    menuToggle.focus();
+  }
+});
+
 const filters = [...document.querySelectorAll('[data-filter]')];
 const cards = [...document.querySelectorAll('[data-region]')];
 const filterStatus = document.querySelector('#filter-status');
@@ -19,59 +33,62 @@ filters.forEach((button) => {
 });
 
 const form = document.querySelector('#quote-form');
-const recap = document.querySelector('#recap');
-const recapText = document.querySelector('#recap-text');
-const quoteStatus = document.querySelector('#quote-status');
+if (form) {
+  const recap = document.querySelector('#recap');
+  const recapText = document.querySelector('#recap-text');
+  const quoteStatus = document.querySelector('#quote-status');
 
-document.querySelectorAll('[data-trip]').forEach((link) => {
-  link.addEventListener('click', () => {
-    form.elements.destination.value = link.dataset.trip === 'Trajet sur mesure' ? '' : link.dataset.trip;
-    form.elements.destination.setCustomValidity('');
+  const destinations = new Map([
+    ['colmar', 'Colmar et les villages alsaciens'],
+    ['annecy', 'Annecy entre lac et montagnes'],
+    ['bruxelles', 'Un week-end à Bruxelles'],
+  ]);
+  const circuit = new URLSearchParams(window.location.search).get('circuit');
+  if (destinations.has(circuit)) {
+    form.elements.destination.value = destinations.get(circuit);
+  }
+
+  form.addEventListener('input', (event) => {
+    event.target.setCustomValidity('');
     recap.hidden = true;
     quoteStatus.textContent = '';
   });
-});
 
-form.addEventListener('input', (event) => {
-  event.target.setCustomValidity('');
-  recap.hidden = true;
-  quoteStatus.textContent = '';
-});
-
-form.addEventListener('submit', (event) => {
-  event.preventDefault();
-  const departure = form.elements.departure;
-  const destination = form.elements.destination;
-  for (const field of [departure, destination]) {
-    if (!field.value.trim()) {
-      field.setCustomValidity('Veuillez renseigner ce champ.');
-      field.reportValidity();
-      return;
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const departure = form.elements.departure;
+    const destination = form.elements.destination;
+    for (const field of [departure, destination]) {
+      if (!field.value.trim()) {
+        field.setCustomValidity('Veuillez renseigner ce champ.');
+        field.reportValidity();
+        return;
+      }
     }
-  }
-  const date = new Date(`${form.elements.date.value}T12:00:00`);
-  const formattedDate = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' }).format(date);
-  const notes = form.elements.notes.value.trim();
-  const lines = [
-    `Départ : ${departure.value.trim()}`,
-    `Destination : ${destination.value.trim()}`,
-    `Date souhaitée : ${formattedDate}`,
-    `Voyageurs : ${form.elements.passengers.value}`,
-  ];
-  if (notes) lines.push(`Précisions : ${notes}`);
-  recapText.textContent = lines.join('\n');
-  recap.hidden = false;
-  quoteStatus.textContent = 'Le récapitulatif est prêt à télécharger.';
-});
+    const date = new Date(`${form.elements.date.value}T12:00:00`);
+    const formattedDate = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' }).format(date);
+    const notes = form.elements.notes.value.trim();
+    const lines = [
+      `Départ : ${departure.value.trim()}`,
+      `Destination : ${destination.value.trim()}`,
+      `Date souhaitée : ${formattedDate}`,
+      `Voyageurs : ${form.elements.passengers.value}`,
+    ];
+    if (notes) lines.push(`Précisions : ${notes}`);
+    recapText.textContent = lines.join('\n');
+    recap.hidden = false;
+    quoteStatus.textContent = 'Le récapitulatif est prêt à télécharger.';
+  });
 
-document.querySelector('#download').addEventListener('click', () => {
-  const text = `Horizon Autocar — Récapitulatif de voyage\n\n${recapText.textContent}\n\nSimulation : aucune demande transmise.\n`;
-  const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'recapitulatif-horizon-autocar.txt';
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-});
+  document.querySelector('#download').addEventListener('click', () => {
+    const text = `Horizon Autocar — Récapitulatif de voyage\n\n${recapText.textContent}\n\nSimulation : aucune demande transmise.\n`;
+    const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'recapitulatif-horizon-autocar.txt';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+}
