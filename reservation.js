@@ -1,5 +1,11 @@
 'use strict';
 
+const demo = document.querySelector('#booking-demo');
+if (window.location.hash === '#simulation') {
+  demo.open = true;
+  document.querySelector('#simulation').scrollIntoView();
+}
+
 const form = document.querySelector('#booking-form');
 const circuit = form.elements.circuit;
 const travellers = form.elements.voyageurs;

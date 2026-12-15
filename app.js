@@ -37,6 +37,8 @@ if (form) {
   const recap = document.querySelector('#recap');
   const recapText = document.querySelector('#recap-text');
   const quoteStatus = document.querySelector('#quote-status');
+  const whatsapp = document.querySelector('#quote-whatsapp');
+  const whatsappBase = whatsapp.href;
 
   const destinations = new Map([
     ['colmar', 'Colmar et les villages alsaciens'],
@@ -77,11 +79,15 @@ if (form) {
     if (notes) lines.push(`Précisions : ${notes}`);
     recapText.textContent = lines.join('\n');
     recap.hidden = false;
-    quoteStatus.textContent = 'Le récapitulatif est prêt à télécharger.';
+    const message = 'Bonjour Horizon Autocar, je souhaite un devis pour une location d’autocar.\n\n' + recapText.textContent;
+    const link = new URL(whatsappBase);
+    link.searchParams.set('text', message);
+    whatsapp.href = link.href;
+    quoteStatus.textContent = 'Le récapitulatif est prêt à envoyer sur WhatsApp ou à télécharger.';
   });
 
   document.querySelector('#download').addEventListener('click', () => {
-    const text = `Horizon Autocar — Récapitulatif de voyage\n\n${recapText.textContent}\n\nSimulation : aucune demande transmise.\n`;
+    const text = `Horizon Autocar — Récapitulatif de voyage\n\n${recapText.textContent}\n\nDemande de devis de location d’autocar\n`;
     const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
     const link = document.createElement('a');
     link.href = url;

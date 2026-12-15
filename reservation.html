@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Consultez les départs de démonstration et essayez la réservation sur Horizon Autocar.">
+  <meta name="description" content="Contactez Horizon Autocar sur WhatsApp pour réserver une excursion ou une sortie à la plage.">
   <meta name="theme-color" content="#122b23">
-  <title>Réserver un voyage — Horizon Autocar</title>
-  <link rel="stylesheet" href="styles.css?v=4">
+  <title>Réserver une excursion — Horizon Autocar</title>
+  <link rel="stylesheet" href="styles.css?v=5">
   <script src="app.js?v=2" defer></script>
-  <script type="module" src="reservation.js?v=2"></script>
+  <script type="module" src="reservation.js?v=3"></script>
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -24,9 +24,9 @@
           <nav class="menu-panel" id="site-navigation" aria-label="Navigation principale">
             <ul><li><a href="index.html"><span>Accueil</span><small>La page d’accueil</small></a></li>
 <li><a href="destinations.html"><span>Destinations</span><small>Les circuits en France et en Europe</small></a></li>
-<li><a href="reservation.html" aria-current="page"><span>Réserver</span><small>Départs et réservation de démonstration</small></a></li>
+<li><a href="reservation.html" aria-current="page"><span>Réserver</span><small>Excursions et sorties à la plage</small></a></li>
 <li><a href="groupes.html"><span>Voyages de groupe</span><small>Les trajets sur mesure</small></a></li>
-<li><a href="devis.html"><span>Préparer un devis</span><small>Le récapitulatif de votre trajet</small></a></li></ul>
+<li><a href="devis.html"><span>Location d’autocar</span><small>Demander un devis</small></a></li></ul>
           </nav>
         </details>
       </div>
@@ -35,12 +35,27 @@
   <main id="contenu">
     <section class="shell page-lead" aria-labelledby="titre">
       <a class="crumb" href="index.html">Accueil</a>
-      <p class="eyebrow">Réservation de démonstration</p>
-      <h1 id="titre">Réserver un voyage</h1>
-      <p>Découvrez les départs et essayez la réservation sur cette page. Les dates, tarifs et disponibilités sont des exemples, et le paiement est simulé.</p>
+      <p class="eyebrow">Sorties en autocar</p>
+      <h1 id="titre">Réserver une excursion</h1>
+      <p>Contactez Horizon Autocar pour connaître les prochains départs, les tarifs et les places disponibles. L’équipe vous confirme la réservation sur WhatsApp.</p>
     </section>
-    <section class="shell section page-section" aria-labelledby="departs">
-      <div class="section-heading"><h2 id="departs">Départs depuis Paris</h2></div>
+    <section class="shell excursion-options" aria-label="Types de sorties">
+      <article>
+        <h2>Excursions et escapades</h2>
+        <p>Découvrez les prochaines sorties à la journée ou le temps d’un week-end.</p>
+        <a class="button button-dark" href="https://wa.me/33758434537?text=Bonjour%20Horizon%20Autocar%2C%20je%20souhaite%20conna%C3%AEtre%20les%20prochaines%20excursions%2C%20les%20dates%2C%20les%20tarifs%20et%20les%20places%20disponibles.">Se renseigner sur WhatsApp</a>
+      </article>
+      <article>
+        <h2>Sorties à la plage</h2>
+        <p>Demandez les dates des sorties d’été et les disponibilités pour votre groupe.</p>
+        <a class="button button-dark" href="https://wa.me/33758434537?text=Bonjour%20Horizon%20Autocar%2C%20je%20souhaite%20%C3%AAtre%20renseign%C3%A9%20sur%20les%20sorties%20%C3%A0%20la%20plage%20cet%20%C3%A9t%C3%A9.%20Quelles%20sont%20les%20dates%2C%20les%20tarifs%20et%20les%20places%20disponibles%20%3F">Demander les dates sur WhatsApp</a>
+      </article>
+    </section>
+    <details class="shell booking-demo" id="booking-demo">
+      <summary>Essayer la réservation de démonstration</summary>
+      <p>Les dates, tarifs et places ci-dessous sont fictifs. Le paiement est simulé.</p>
+    <section aria-labelledby="departs">
+      <div class="section-heading"><h2 id="departs">Exemples de départs</h2></div>
       <div class="trips">
         <article class="trip">
           <div class="trip-image"><img src="assets/colmar.webp" alt="" width="540" height="440"><span class="duration">2 jours</span></div>
@@ -83,7 +98,7 @@
         </article>
       </div>
     </section>
-    <section class="shell quote booking-section" id="simulation" aria-labelledby="simulation-title">
+    <section class="quote booking-section" id="simulation" aria-labelledby="simulation-title">
       <div class="quote-note">
         <h2 id="simulation-title">Essayer la réservation</h2>
         <p>Les places de test se mettent à jour sur cette page. Pour tester le stock partagé entre plusieurs sessions, connectez-vous au prototype privé.</p>
@@ -123,6 +138,7 @@
         <p id="booking-status" role="status"></p>
       </div>
     </section>
+    </details>
   </main>
   <footer class="footer">
     <div class="shell footer-inner">
@@ -131,8 +147,8 @@
 <a href="destinations.html">Destinations</a>
 <a href="reservation.html">Réserver</a>
 <a href="groupes.html">Voyages de groupe</a>
-<a href="devis.html">Préparer un devis</a></nav>
-      <p>Site de démonstration · Circuits proposés à titre d’exemple</p>
+<a href="devis.html">Location d’autocar</a></nav>
+      <p>Horizon Autocar · Excursions et location d’autocar</p>
     </div>
   </footer>
 </body>

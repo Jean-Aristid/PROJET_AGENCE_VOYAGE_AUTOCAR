@@ -198,3 +198,15 @@ textarea { resize: vertical; }
   .header-booking, .menu > summary { padding-inline: .6rem; }
   .brand { gap: .4rem; }
 }
+
+.excursion-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.excursion-options article { padding: clamp(1rem, 3vw, 2rem); background: var(--white); border: 1px solid var(--line); border-radius: 1.25rem; }
+.excursion-options h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); }
+.excursion-options p { margin-top: .8rem; }
+.booking-demo { margin-block: 2rem 3.5rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+.booking-demo > summary { font-weight: 700; }
+.booking-demo > p { margin-top: .75rem; }
+.booking-demo .booking-section { padding-block: 2rem 0; }
+@media (max-width: 620px) {
+  .excursion-options { grid-template-columns: 1fr; }
+}

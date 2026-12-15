@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Préparez le récapitulatif de votre trajet en autocar.">
+  <meta name="description" content="Demandez un devis pour la location d’un autocar avec Horizon Autocar.">
   <meta name="theme-color" content="#122b23">
-  <title>Préparer un devis — Horizon Autocar</title>
-  <link rel="stylesheet" href="styles.css?v=4">
-  <script src="app.js?v=2" defer></script>
+  <title>Location d’autocar — Horizon Autocar</title>
+  <link rel="stylesheet" href="styles.css?v=5">
+  <script src="app.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -23,9 +23,9 @@
           <nav class="menu-panel" id="site-navigation" aria-label="Navigation principale">
             <ul><li><a href="index.html"><span>Accueil</span><small>La page d’accueil</small></a></li>
 <li><a href="destinations.html"><span>Destinations</span><small>Les circuits en France et en Europe</small></a></li>
-<li><a href="reservation.html"><span>Réserver</span><small>Départs et réservation de démonstration</small></a></li>
+<li><a href="reservation.html"><span>Réserver</span><small>Excursions et sorties à la plage</small></a></li>
 <li><a href="groupes.html"><span>Voyages de groupe</span><small>Les trajets sur mesure</small></a></li>
-<li><a href="devis.html" aria-current="page"><span>Préparer un devis</span><small>Le récapitulatif de votre trajet</small></a></li></ul>
+<li><a href="devis.html" aria-current="page"><span>Location d’autocar</span><small>Demander un devis</small></a></li></ul>
           </nav>
         </details>
       </div>
@@ -34,11 +34,11 @@
   <main id="contenu">
     <section class="shell page-lead" aria-labelledby="titre">
       <a class="crumb" href="index.html">Accueil</a>
-      <p class="eyebrow">Votre projet de voyage</p>
-      <h1 id="titre">Préparer un devis</h1>
-      <p>Renseignez votre trajet et téléchargez un récapitulatif. Le formulaire est en démonstration et n’envoie aucune demande.</p>
+      <p class="eyebrow">Transport de groupe</p>
+      <h1 id="titre">Louer un autocar</h1>
+      <p>Indiquez votre trajet, la date et le nombre de voyageurs. Vous pourrez relire votre demande de devis et l’envoyer sur WhatsApp.</p>
     </section>
-    <section class="shell quote" aria-label="Récapitulatif de trajet">
+    <section class="shell quote" aria-label="Demande de devis de location">
       <aside class="quote-note">
         <h2>Les détails du trajet</h2>
         <p>Pour un aller-retour ou un circuit avec plusieurs étapes, indiquez les horaires et les arrêts prévus dans le champ « Précisions ».</p>
@@ -56,7 +56,10 @@
         <section class="recap" id="recap" hidden aria-labelledby="recap-title">
           <h3 id="recap-title">Récapitulatif du trajet</h3>
           <pre id="recap-text"></pre>
-          <button type="button" id="download">Télécharger le récapitulatif</button>
+          <div class="booking-actions">
+            <a class="button button-dark" id="quote-whatsapp" href="https://wa.me/33758434537">Envoyer sur WhatsApp</a>
+            <button type="button" id="download">Télécharger le récapitulatif</button>
+          </div>
         </section>
         <p id="quote-status" class="sr-only" role="status"></p>
       </form>
@@ -69,8 +72,8 @@
 <a href="destinations.html">Destinations</a>
 <a href="reservation.html">Réserver</a>
 <a href="groupes.html">Voyages de groupe</a>
-<a href="devis.html">Préparer un devis</a></nav>
-      <p>Site de démonstration · Circuits proposés à titre d’exemple</p>
+<a href="devis.html">Location d’autocar</a></nav>
+      <p>Horizon Autocar · Excursions et location d’autocar</p>
     </div>
   </footer>
 </body>
